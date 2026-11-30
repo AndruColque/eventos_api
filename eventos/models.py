@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class Evento(models.Model):
     nombre = models.CharField(max_length=120)
     lugar = models.CharField(max_length=120)
@@ -14,6 +15,7 @@ class Evento(models.Model):
     def cupos_disponibles(self):
         ocupados = sum(i.cantidad for i in self.inscripciones.all())
         return self.cupos - ocupados
+    
     
 class Inscripcion(models.Model):
     evento = models.ForeignKey(
